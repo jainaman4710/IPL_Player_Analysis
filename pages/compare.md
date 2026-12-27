@@ -6,11 +6,11 @@ title: Compare Players
 
 Pick two or three players to lay their numbers side by side. This is the
 same seven independent axes used everywhere else on the site, no blended
-score here either: pick the alternatives you're actually weighing against
-each other for a retain/release call, and read the trade-off yourself.
+score here either: pick the players you want to compare and read the
+differences yourself.
 
 Each player's team, role, and flags reflect their current season snapshot
-(2026 roster if they're on one, otherwise 2025). Batting, bowling, SAV,
+(their latest season in the data). Batting, bowling, SAV,
 and MVP numbers respect the Season filter below; team/flags and fielding
 percentile are whole-career/current-snapshot regardless of that filter.
 

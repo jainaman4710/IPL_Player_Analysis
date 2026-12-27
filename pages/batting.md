@@ -8,16 +8,16 @@ title: Batting
 select * from neon.batting_fact_grain
 ```
 
-## What stands out (2026, no filters applied)
+## What stands out (latest season, page filters not applied)
 
-These are fixed to the current season regardless of the filters below;
+These use the latest season in the data regardless of the filters below;
 their job is to give you something to notice before you start filtering,
 not to duplicate the table.
 
 ```sql top_death_scorer
 select player_name, sum(runs) as total_runs
 from ${batting_data}
-where season = 2026 and phase = 'death'
+where season = (select max(season) from ${batting_data}) and phase = 'death'
 group by player_name
 order by total_runs desc
 limit 1
@@ -31,7 +31,7 @@ with per_player as (
         sum(case when home_away = 'Away' then runs else 0 end) as away_runs,
         sum(case when home_away = 'Away' then balls_faced else 0 end) as away_balls
     from ${batting_data}
-    where season = 2026
+    where season = (select max(season) from ${batting_data})
     group by player_name
 )
 select player_name,
@@ -44,7 +44,7 @@ limit 1
 ```
 
 - **Top Death-overs scorer:** {top_death_scorer[0].player_name} ({top_death_scorer[0].total_runs} runs)
-- **Biggest home/away swing** (min. 30 balls each venue type): {home_away_split[0].player_name}, strike rate {home_away_split[0].home_sr} at home vs {home_away_split[0].away_sr} away
+- **Biggest home advantage in strike rate** (min. 30 balls each venue type): {home_away_split[0].player_name}, strike rate {home_away_split[0].home_sr} at home vs {home_away_split[0].away_sr} away
 
 ## Filters
 
@@ -118,6 +118,6 @@ Click any column header to sort.
 ## About this page
 
 Filter any combination (season, team, phase, opponent bowler type, home/away)
-and the table above recomputes live, e.g. 2025 + vs Spin + Death. MVP and SAV
+and the table above recomputes live, e.g. one season + vs Spin + Death. MVP and SAV
 points (batting component) are shown here too; each also has its own
 dedicated page with full detail and Top 5 leaderboards.

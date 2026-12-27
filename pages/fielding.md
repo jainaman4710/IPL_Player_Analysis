@@ -86,8 +86,8 @@ select * from ${fielding_data} where peer_group in ${inputs.peer_group_filter.va
 ```
 
 <Grid cols=2>
-  <BigValue data={grey_zone_counts} value=wk_top_15 title="WKs in top 15th percentile" />
-  <BigValue data={grey_zone_counts} value=non_wk_top_15 title="Non-WKs in top 15th percentile" />
+  <BigValue data={grey_zone_counts} value=wk_top_15 title="WKs in top 15%" />
+  <BigValue data={grey_zone_counts} value=non_wk_top_15 title="Non-WKs in top 15%" />
 </Grid>
 
 - **WK leader:** {grey_zone_leaders.filter(r => r.peer_group === 'WK')[0].player_name} (percentile {grey_zone_leaders.filter(r => r.peer_group === 'WK')[0].fielding_percentile})
@@ -109,8 +109,8 @@ fixed reference point.
 
 ## About this page
 
-Not a primary decision-layer metric; used to push a Grey Zone player into
-Retain (top 15th percentile of fielding score). Percentile rank is computed
+A secondary measure, useful when players are otherwise close. The cards above
+count players in the top 15% of their peer group by fielding score. Percentile rank is computed
 **separately within WK and non-WK peer groups**, since a wicketkeeper has far
 more catch/stumping opportunities than an outfielder, and a league-wide
 percentile would fill the top 15% almost entirely with keepers.
@@ -120,4 +120,4 @@ run-out), reusing the MVP fielding component rather than inventing a second
 fielding metric. The whole-career percentile ranking above is not
 filter-sliceable, since it needs the full population to mean anything; the
 filtered table at the top of the page lets you break the same events down
-by season/team/phase/home-away instead.
+by season, team and WK / non-WK instead.

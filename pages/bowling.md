@@ -12,9 +12,9 @@ select * from neon.bowling_fact_grain
 select * from neon.bowler_type
 ```
 
-## What stands out (2026, no filters applied)
+## What stands out (latest season, page filters not applied)
 
-These are fixed to the current season regardless of the filters below;
+These use the latest season in the data regardless of the filters below;
 their job is to give you something to notice before you start filtering,
 not to duplicate the table.
 
@@ -24,7 +24,7 @@ select bd.player_name,
     sum(bd.legal_balls) as legal_balls
 from ${bowling_data} bd
 join ${bowler_type} bt on bt.player_id = bd.player_id
-where bd.season = 2026 and bt.bowler_type = 'Pace'
+where bd.season = (select max(season) from ${bowling_data}) and bt.bowler_type = 'Pace'
 group by bd.player_name
 having sum(bd.legal_balls) >= 60
 order by economy asc
@@ -37,7 +37,7 @@ select bd.player_name,
     sum(bd.legal_balls) as legal_balls
 from ${bowling_data} bd
 join ${bowler_type} bt on bt.player_id = bd.player_id
-where bd.season = 2026 and bt.bowler_type = 'Spin'
+where bd.season = (select max(season) from ${bowling_data}) and bt.bowler_type = 'Spin'
 group by bd.player_name
 having sum(bd.legal_balls) >= 60
 order by economy asc
@@ -47,7 +47,7 @@ limit 1
 ```sql top_pp_wickets
 select player_name, sum(wickets) as wkts
 from ${bowling_data}
-where season = 2026 and phase = 'powerplay'
+where season = (select max(season) from ${bowling_data}) and phase = 'powerplay'
 group by player_name
 order by wkts desc
 limit 1
@@ -133,6 +133,6 @@ Click any column header to sort.
 ## About this page
 
 Filter any combination (season, team, phase, opponent batting hand,
-home/away) and the table above recomputes live, e.g. 2025 + vs LHB + Death.
+home/away) and the table above recomputes live, e.g. one season + vs LHB + Death.
 MVP and SAV points (bowling component) are shown here too; each also has
 its own dedicated page with full detail and Top 5 leaderboards.

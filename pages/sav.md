@@ -132,11 +132,13 @@ players for outperforming the **specific situation** they were actually in,
 not the raw event.
 
 <details>
-<summary>How SAV is actually calculated (baseline, per-ball credit, venue normalization, open questions)</summary>
+<summary>How SAV is actually calculated (baseline, per-ball credit, venue normalization)</summary>
+
+SAV is a working version and will change. A wicket is currently scored like any other ball; wicket pricing is designed but not live.
 
 ## The baseline: Gaussian-kernel-weighted expected runs
 
-Every legal delivery in the 2025-2026 dataset is placed into a grid cell
+Every legal delivery in the loaded seasons is placed into a grid cell
 defined by **(over number, wickets in hand)**: 20 overs times up to 10 wickets
 in hand, up to 200 cells (163 actually occur in the real data; some
 combinations, like over 20 with all 10 wickets still in hand, essentially
@@ -186,7 +188,7 @@ moments count fully, bad moments are dampened).
 ## Venue normalization
 
 High-scoring grounds inflate raw numbers; low-scoring grounds suppress them.
-Each venue's actual average runs-per-ball (across 2025-2026) is compared to
+Each venue's actual average runs-per-ball (across the loaded seasons) is compared to
 the league-wide average, producing a per-venue multiplier applied to every
 credit earned at that ground, so a knock at a genuinely tough batting
 venue isn't undervalued relative to the same knock at a batting-friendly one.
